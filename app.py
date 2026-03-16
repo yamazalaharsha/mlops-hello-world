@@ -59,4 +59,4 @@ def predict():
 # --- Main Application Runner ---
 if __name__ == "__main__":
     # Run the Flask app on host 0.0.0.0 to make it accessible from outside the container
-    app.run(host="0.0.0.0", port=5001)
+    app.run(host="0.0.0.0", port=5002)

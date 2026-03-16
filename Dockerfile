@@ -18,9 +18,9 @@ RUN python -m pip install -r requirements.txt
 # Copy the rest of the application's source code into the container at /app.
 COPY . . 
 
-# Expose port 5001. This makes the port available to the host machine.
+# Expose port 5002. This makes the port available to the host machine.
 # The Flask app in app.py runs on this port.
-EXPOSE 5001
+EXPOSE 5002
 
 # Define the command to run the application.
 # This will be executed when the container starts.
