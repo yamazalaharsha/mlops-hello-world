@@ -1,43 +1,61 @@
+# This is a CI (Continuous Integration) workflow for a simple MLOps project.
+# It automates the process of training a machine learning model and saving the
+# resulting artifacts whenever new code is pushed to the main branch.
 name: CI - Train and Save the model
 
+# This section defines the triggers for the workflow.
 on:
+  # Run the workflow on pushes to the 'main' branch.
   push:
     branches: [ main ]
+  # Also run the workflow on pull requests targeting the 'main' branch.
   pull_request:
     branches: [ main ]
 
 jobs:
+  # This job is named 'matrix-pip' and it will train the model.
   matrix-pip:
     name: Train and Save the model
+    # The job will run on the latest version of Ubuntu.
     runs-on: ubuntu-latest
+    # This strategy block allows us to run the job with different Python versions.
+    # This is a good practice to ensure the code is compatible with multiple environments.
     strategy:
       matrix:
         python: [3.11, 3.12]
     
     steps:
+      # Step 1: Check out the repository's code.
       - name: Checkout
         uses: actions/checkout@v4
       
+      # Step 2: Set up the specified Python version from the matrix.
       - name: Setup python 
         uses: actions/setup-python@v4
         with:
            python-version: ${{ matrix.python }}
       
+      # Step 3: Upgrade pip to ensure the latest packaging features are available.
       - name: Upgrade pip
         run: python -m pip install --upgrade pip setuptools wheel
 
+      # Step 4: Install the project's dependencies from the requirements.txt file.
+      # This is crucial for creating a reproducible environment.
       - name: Install project dependencies
         run: python -m pip install -r requirements.txt
 
+      # Step 5: Train the model by running the train.py script.
+      # The 'ls' command is used here to list the generated artifacts for verification.
       - name: Train the model
         run: |
            python train.py
            ls -la artifacts
       
+      # Step 6: Upload the 'artifacts' directory (containing model.pkl and metrics.json).
+      # This makes the trained model and its metrics available for download and further use,
+      # effectively creating a version of the model tied to this specific workflow run.
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ml-artifacts-${{ matrix.python }}-${{ github.run_id }}
           path: artifacts
-
-
