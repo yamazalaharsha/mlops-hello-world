@@ -100,6 +100,22 @@ docker build -t hello-mlops .
 ```
 This packages the application into a container, ready for deployment.
 
+### 7. Run the Docker Container
+
+After building the image, you can run it as a container:
+
+```bash
+docker run -p 5002:5002 hello-mlops
+```
+
+This will start the container and map port `5002` of the container to port `5002` on your local machine. You can then test the API using the same `curl` command as before:
+
+```bash
+curl -X POST "http://127.0.0.1:5002/predict" \
+     -H "Content-Type: application/json" \
+     -d '{"features":[5.1, 3.5, 1.4, 0.2]}'
+```
+
 ---
 
 ## Next Steps & Improvements
